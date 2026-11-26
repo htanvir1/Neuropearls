@@ -26,3 +26,5 @@ Anonymous daily neurology learning pearls and a shared events calendar for a cli
 - Change the team code at any time in Cloudflare → Workers → neuropearls → Settings → Variables and secrets.
 - Change the reminder time in `wrangler.jsonc` (`triggers.crons`, UTC).
 - Local development: `npm install`, copy `.dev.vars.example` to `.dev.vars`, `npx wrangler dev`.
+
+No patient-identifiable data, ever.
