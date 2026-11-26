@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NeuroPearls</title>
+<meta name="theme-color" content="#f7f2e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1713" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NeuroPearls">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<button id="toast" type="button" aria-live="polite"><i aria-hidden="true"></i><div><b id="tT"></b><span id="tB"></span></div><em>now</em></button>
+
+<div id="join" hidden>
+  <h1>NeuroPearls</h1>
+  <p class="hint">Enter the team code you were given.</p>
+  <form id="joinForm">
+    <input id="joinCode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Team code" aria-label="Team code" required>
+    <button class="btn" type="submit">Open NeuroPearls</button>
+    <p class="err" id="joinErr"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+<div class="wrap"><header>
+  <h1>NeuroPearls</h1>
+  <button class="icon-btn" id="bell" type="button">Daily reminder</button>
+</header></div>
+<nav><div class="wrap"><div class="seg" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="pearls">Pearls</button>
+  <button role="tab" aria-selected="false" data-tab="events">Events <small id="soonCount"></small></button>
+</div></div></nav>
+<main class="wrap">
+<section id="pearls">
+  <div class="hero">
+    <div class="lbl"><span>Pearl of the day</span><span id="potdDate"></span></div>
+    <div class="big" id="potd">Loading today's pearl…</div>
+    <div class="meta" id="potdMeta"></div>
+  </div>
+  <form id="pForm">
+    <label class="serif" for="pText" style="font-size:20px">Share a pearl</label>
+    <textarea id="pText" maxlength="500" placeholder="e.g. Check a lying and standing BP before blaming dizziness on the brain."></textarea>
+    <div class="row">
+      <select id="pTopic" aria-label="Topic"></select>
+      <button class="btn" id="pSend" type="submit">Share anonymously</button>
+    </div>
+    <p class="hint"><span id="pCount">0</span>/500 · No name is saved with your pearl. Avoid patient-identifiable details.</p>
+  </form>
+  <input id="q" type="search" placeholder="Search pearls" aria-label="Search pearls">
+  <div class="filters" id="filters"></div>
+  <div class="status" id="pStatus"></div>
+  <div id="feed"></div>
+</section>
+
+<section id="events" hidden>
+  <div id="nextUp"></div>
+  <details class="add" id="addBox">
+    <summary>+ Add a course, conference or meeting</summary>
+    <form id="eForm">
+      <input id="eTitle" maxlength="120" placeholder="Title, e.g. ABN Annual Meeting" required>
+      <div class="row"><select id="eKind" aria-label="Type"></select><input id="eTime" maxlength="40" placeholder="Time (optional)"></div>
+      <div class="row"><label>Starts<input id="eDate" type="date" required></label><label>Ends (optional)<input id="eEnd" type="date"></label></div>
+      <input id="ePlace" maxlength="120" placeholder="Where / online">
+      <input id="eLink" maxlength="300" type="url" placeholder="https:// link to register (optional)">
+      <textarea id="eNotes" maxlength="400" placeholder="Notes: deadline, cost, study leave tips…"></textarea>
+      <div class="row"><button class="btn" type="submit" id="eSend">Add event</button><span class="hint" id="eMsg"></span></div>
+    </form>
+  </details>
+  <div class="row" style="justify-content:space-between">
+    <div class="filters" id="kinds"></div>
+    <label class="hint" style="flex:0 0 auto;display:flex;gap:6px;align-items:center"><input type="checkbox" id="showPast" style="width:20px;min-height:20px"> Show past</label>
+  </div>
+  <div class="status" id="eStatus"></div>
+  <div id="eList"></div>
+</section>
+<p class="hint" style="text-align:center;margin-top:40px"><button class="link" id="openSettings" type="button">Settings</button></p>
+</main>
+</div>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <p class="hint">Moderator code (only for the person who runs NeuroPearls). Lets you delete any pearl or event.</p>
+  <form id="adminForm" method="dialog">
+    <input id="adminCode" autocomplete="off" placeholder="Moderator code" aria-label="Moderator code">
+    <div class="row"><button class="btn" id="adminSave" type="submit">Save</button><button class="btn ghost" id="testPush" type="button" hidden>Send test reminder now</button></div>
+    <p class="err" id="adminMsg"></p>
+  </form>
+  <div class="row" style="margin-top:8px"><button class="btn ghost" id="leave" type="button">Forget team code on this device</button><button class="btn ghost" id="closeSettings" type="button">Close</button></div>
+</dialog>
+
+<dialog id="iosHelp">
+  <h2>Add to Home Screen first</h2>
+  <p>On iPhone, daily reminders only work once NeuroPearls is on your home screen.</p>
+  <p>In Safari, tap the Share button, then <b>Add to Home Screen</b>. Open NeuroPearls from the new icon and tap <b>Daily reminder</b> again.</p>
+  <button class="btn" type="button" onclick="this.closest('dialog').close()">Got it</button>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

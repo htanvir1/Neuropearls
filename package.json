@@ -1,0 +1,14 @@
+{
+  "name": "neuropearls",
+  "version": "1.0.0",
+  "description": "Anonymous daily learning pearls and team events",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  },
+  "private": true
+}
