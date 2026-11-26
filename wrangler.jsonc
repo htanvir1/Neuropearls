@@ -11,8 +11,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "neuropearls",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      // no database_id: Wrangler creates the D1 database on the first deploy
+      "database_name": "neuropearls"
     }
   ],
   // Daily pearl notification at 08:00 UTC (8am GMT, 9am BST)
